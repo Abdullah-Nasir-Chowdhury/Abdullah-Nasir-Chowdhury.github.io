@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://abdullah-nasir-chowdhury.github.io/projects/wacv2027/assets/tradeoff_scatter.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -31,7 +31,7 @@
 </header>
 
 <main>
-  <figure class="teaser">
+  <figure class="teaser" data-fig="tradeoff">
     <img src="assets/tradeoff_scatter.png" width="667" height="567" alt="Scatter plot of mean noise drift against mean pose drift for the 10 backbones. RI and equivariant models sit near zero pose drift with high noise drift; most standard backbones sit at higher pose drift and lower noise drift.">
     <figcaption>The pose/noise trade-off measured in this paper. Each point is one backbone: mean embedding drift <i>D</i> across all 5 domains, with pose pooled over the three single-axis rotations. No backbone reaches the bottom-left corner.</figcaption>
   </figure>
@@ -123,15 +123,15 @@
 
   <section>
     <h2>Results</h2>
-    <figure class="wide">
+    <figure class="wide" data-fig="severity">
       <img src="assets/severity_pose_noise_occlusion_pooled.png" width="3097" height="917" loading="lazy" alt="Three panels of severity curves for pose, noise, and occlusion, by architecture family.">
       <figcaption>Severity scaling for the standard (blue), RI (green), and equivariant (orange) families. Lower is better. Bold lines are the mean of the 5 domain-level family means, and thin lines are individual domains. The RI and equivariant families' advantage on pose and disadvantage on noise hold at every severity level. Occlusion shows no comparable family-level pattern.</figcaption>
     </figure>
-    <figure class="narrow">
+    <figure class="narrow" data-fig="transfer">
       <img src="assets/severity_resolved_transfer.png" width="666" height="444" loading="lazy" alt="Two panels showing accuracy gain and headroom by ModelNet40-C severity for lidar and occlusion.">
       <figcaption>Severity-resolved transfer, averaged over all 10 architectures: accuracy gain (left) and headroom (right) by ModelNet40-C severity for the two target corruption types. Gains are severity-stable. Headroom rises at the harshest severity without the gains following.</figcaption>
     </figure>
-    <figure class="narrow">
+    <figure class="narrow" data-fig="sweep">
       <img src="assets/pose270_rotation_sweep.png" width="842" height="854" loading="lazy" alt="Four panels of classification accuracy against rotation angle over 360 degrees for yaw, tilt, roll, and free SO(3).">
       <figcaption>Classification accuracy at 10-degree resolution through the full 360-degree sweep, with the five standard backbones retrained with pose augmentation widened to &plusmn;270 degrees (all 300 held-out ModelNet40 test instances). The RI family holds flat bands at every angle on every axis. The widened-augmentation backbones hold flat bands of their own below the RI ceiling, showing offsets rather than troughs.</figcaption>
     </figure>
@@ -176,6 +176,7 @@ model, classes = pcrobust.load_model("modelnet40/riconvpp_invreg_rep1.pth")</cod
 
 <script src="pc.js?v=2"></script>
 <script src="explorer.js?v=2"></script>
+<script src="figs.js?v=5"></script>
 <script>
   document.getElementById('copy-bib').addEventListener('click', function () {
     var button = this;

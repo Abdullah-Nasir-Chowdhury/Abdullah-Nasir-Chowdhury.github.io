@@ -236,6 +236,75 @@ canvas.pc:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 .note.center { text-align: center; }
 
+/* Interactive result figures (figs.js). The PNG stays as the fallback. */
+figure.live > img { display: none; }
+.chart { position: relative; margin: 0 auto; }
+.chart-scatter { max-width: 620px; }
+.chart-transfer { max-width: 640px; }
+.chart-sweep { max-width: 780px; }
+.wide .chart {
+  width: min(1120px, 100vw - 32px);
+  margin-left: calc(50% - min(560px, 50vw - 16px));
+}
+.chart svg { display: block; overflow: visible; }
+.chart svg.sw { display: inline-block; flex: none; }
+.chart .hit { cursor: crosshair; touch-action: pan-y; outline: none; }
+.chart-scatter .hit { cursor: pointer; }
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+}
+.chart-pills { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; }
+.chart-pills .picker.small { margin: 0; }
+.chart-pills-label { color: var(--muted); font-size: 0.8rem; }
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; }
+.chart-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 7px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.chart-legend button:hover { border-color: var(--muted); }
+.chart-legend button[aria-pressed="false"] { color: #b5b5b5; text-decoration: line-through; }
+.chart-legend button[aria-pressed="false"] .sw { opacity: 0.3; }
+.chart-legend button:focus-visible, .chart-pills button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.chart-panels { display: grid; gap: 14px 18px; }
+.chart-hint { margin: 8px 0 0; color: var(--muted); font-size: 0.8rem; text-align: center; }
+.chart-tip {
+  position: absolute;
+  z-index: 3;
+  max-width: 280px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  color: var(--ink);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.chart-tip .tip-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font-weight: 600; }
+.chart-tip .muted { color: var(--muted); font-weight: 400; }
+.chart-tip table { margin-top: 5px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chart-tip th { padding: 0 0 2px 10px; color: var(--muted); font-weight: 400; text-align: right; }
+.chart-tip td { padding: 1px 0 1px 10px; text-align: right; white-space: nowrap; }
+.chart-tip .l { padding-left: 0; text-align: left; }
+.chart-tip td.l .sw { vertical-align: -1px; margin-right: 2px; }
+.chart-tip tr.cur td { font-weight: 600; }
+.chart-tip tr.sum td { border-top: 1px solid var(--rule); }
+
 pre {
   margin: 16px 0 0;
   padding: 14px 16px;
